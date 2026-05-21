@@ -1,0 +1,19 @@
+# Binaries
+bin/
+sec-rag
+sec-rag.exe
+
+# Environment / Keys
+.env
+*.env
+keys.json
+credentials.json
+
+# Go dependency caching
+vendor/
+.idea/
+.vscode/
+
+# OS specific files
+.DS_Store
+Thumbs.db
