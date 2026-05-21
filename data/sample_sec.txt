@@ -1,0 +1,25 @@
+=== SEC FORM 10-K SUMMARY: FISCAL YEAR 2025 ===
+COMPANY: ZENITH CLOUD INTELLIGENCE INC.
+DOCUMENT SEC ID: REF-SEC-2025-10K-A9
+
+--- PART I ---
+
+ITEM 1. BUSINESS OVERVIEW
+Zenith Cloud Intelligence Inc. is a leading provider of high-scale data routing infrastructures, vector search indices, and integrated artificial intelligence platforms. During the fiscal year 2025, our development teams spearheaded the deployment of a new production-ready Retrieval-Augmented Generation (RAG) pipeline (referred to internally as SEC-RAG). This intelligence system is capable of transforming static enterprise and technical filings into high-fidelity, interactive, and cited AI agents. 
+
+Our core service platform utilizes high-accuracy vector retrieval (incorporating Cosine and Dot-product metrics) alongside context-aware prompting techniques. By integrating low-latency vector databases (specifically Pinecone Indexes) and state-of-the-art Large Language Models (Anthropic's Claude 3.5 Sonnet API), we have automated the ingestion of massive unstructured financial text corpus. 
+
+Historically, corporate intelligence analysts and auditing partners experienced substantial bottlenecks searching manual documentation. Following the production launch of SEC-RAG, Zenith Cloud Intelligence Inc. documented an immediate 60% reduction in manual documentation search time. This optimization is primarily attributed to our advanced text-segmentation (sliding-window paragraph chunking) and deterministic high-dimensional embeddings that prevent semantic query dispersion.
+
+ITEM 2. OPERATIONAL INFRASTRUCTURE & SYSTEMS
+The lifecycle management of the SEC-RAG architecture was handled end-to-end, taking the design from a basic rough conceptual framework to a resilient production tool. In implementing the RAG database systems, our engineers performed intensive vector database tuning. This included:
+1. Index dimension matching: Tuning indices to support 1536-dimensional float vectors.
+2. Metadata namespace segregation: Allocating isolated namespaces ('sec-rag-documents') to prevent cross-tenant vector contamination.
+3. Query top_k ranking calibration: Standardizing on a top-3 matches query vector retrieval, which balances context window density with execution latency.
+
+API Orchestration is managed entirely in Go, which was selected for its native compilation efficiency, outstanding concurrency model (goroutines), and lightweight runtime footprint. The orchestrator interfaces securely with external LLM endpoints using HTTPS REST clients, featuring exponential-backoff retries for rate-limiting mitigations.
+
+ITEM 3. FINANCIAL HIGHLIGHTS & STATEMENTS
+Zenith Cloud Intelligence reported total cloud engineering revenues of $142.8 million in FY2025, representing a 28% year-over-year increase. Research and Development expenses were $34.2 million, focused largely on the expansion of generative AI operations and corporate database security pipelines.
+
+=== END OF DOCUMENT SUMMARY ===
