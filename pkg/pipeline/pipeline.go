@@ -41,9 +41,13 @@ func NewPipeline(pineconeKey, pineconeHost, claudeKey string) *Pipeline {
 	}
 }
 
-// IngestFile chunks and indexes a document locally and in Pinecone.
+// IngestFile chunks and indexes a document locally and in Pinecone using default options.
 func (p *Pipeline) IngestFile(filePath string) (int, error) {
-	opts := document.DefaultOptions()
+	return p.IngestFileWithOptions(filePath, document.DefaultOptions())
+}
+
+// IngestFileWithOptions chunks and indexes a document with specified ChunkerOptions.
+func (p *Pipeline) IngestFileWithOptions(filePath string, opts document.ChunkerOptions) (int, error) {
 	chunks, err := document.ParseAndChunk(filePath, opts)
 	if err != nil {
 		return 0, fmt.Errorf("ingestion chunking failed: %w", err)

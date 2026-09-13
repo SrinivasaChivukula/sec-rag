@@ -191,3 +191,20 @@ func (e *LocalSemanticEmbedder) ComputeEmbedding(text string) []float32 {
 
 	return vector
 }
+
+// CosineSimilarity computes unit dot product between normalized vectors
+func CosineSimilarity(v1, v2 []float32) float32 {
+	if len(v1) != len(v2) || len(v1) == 0 {
+		return 0
+	}
+	var dotProduct float32
+	for i := range v1 {
+		dotProduct += v1[i] * v2[i]
+	}
+	return dotProduct
+}
+
+// cosineSimilarity provides unexported package alias for backward compatibility
+func cosineSimilarity(v1, v2 []float32) float32 {
+	return CosineSimilarity(v1, v2)
+}

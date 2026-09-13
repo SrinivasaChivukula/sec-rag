@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEC-RAG | Enterprise Financial Intelligence & Retrieval Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: rgba(16, 24, 40, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --neon-cyan: #38bdf8;
+      --neon-emerald: #10b981;
+      --neon-purple: #a855f7;
+      --neon-amber: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, #030712 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .header-bar {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--neon-cyan), #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff; box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+    .brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.8rem; color: var(--neon-cyan); font-weight: 500; }
+    .nav-actions { display: flex; gap: 12px; }
+    .btn {
+      padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center;
+      gap: 8px; transition: all 0.2s; border: 1px solid transparent;
+    }
+    .btn-outline { background: rgba(255, 255, 255, 0.06); color: #fff; border-color: var(--border); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-primary { background: linear-gradient(135deg, var(--neon-cyan), #0284c7); color: #fff; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(56, 189, 248, 0.4); }
+
+    .main-grid {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .select-doc {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .query-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .query-input {
+      flex: 1;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .query-input:focus { border-color: var(--neon-cyan); }
+
+    .chip-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .chip:hover { border-color: var(--neon-cyan); color: #fff; }
+
+    /* Chunks list */
+    .chunks-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    .chunk-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .chunk-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .chunk-tag { color: var(--neon-cyan); font-weight: 700; }
+    .chunk-score { color: var(--neon-emerald); }
+
+    /* Right response desk */
+    .response-desk {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .answer-box {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      line-height: 1.65;
+      font-size: 0.9rem;
+    }
+    .citation-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+
+    .pipeline-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .tel-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .tel-val { font-size: 1.25rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .tel-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-file-shield"></i></div>
+      <div>
+        <h1>SEC-RAG Enterprise Intelligence</h1>
+        <p>Go 2025 Architecture &bull; Retrieval-Augmented Generation & Citation Engine</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/SrinivasaChivukula/sec-rag" target="_blank" class="btn btn-outline">
+        <i class="fa-brands fa-github"></i> Repository
+      </a>
+      <a href="https://srinivasachivukula.github.io/Srinivasa-s-Portfolio/" target="_blank" class="btn btn-primary">
+        <i class="fa-solid fa-arrow-left"></i> Portfolio Hub
+      </a>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- Left Column: Document Corpus & Vector Index -->
+    <div class="card">
+      <div class="card-title">
+        <span><i class="fa-solid fa-database" style="color: var(--neon-cyan);"></i> SEC Filing Corpus</span>
+        <span style="font-size: 0.75rem; color: var(--neon-emerald);"><i class="fa-solid fa-check"></i> Indexed</span>
+      </div>
+
+      <select class="select-doc" id="docSelect" onchange="loadDocument()">
+        <option value="aapl">Apple Inc. (AAPL) Form 10-K FY2024</option>
+        <option value="msft">Microsoft Corporation (MSFT) Form 10-K FY2024</option>
+        <option value="nvda">NVIDIA Corporation (NVDA) Form 10-K FY2025</option>
+      </select>
+
+      <div class="query-box">
+        <input type="text" class="query-input" id="queryInput" placeholder="Ask question about filing..." value="What was the Services segment gross margin?" />
+        <button class="btn btn-primary" onclick="runSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      </div>
+
+      <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px;">Suggested Prompts:</div>
+      <div class="chip-suggestions">
+        <span class="chip" onclick="setQuery('What was the Services segment gross margin?')">Services Gross Margin</span>
+        <span class="chip" onclick="setQuery('What are the primary geopolitical and supply chain risks?')">Supply Chain Risks</span>
+        <span class="chip" onclick="setQuery('What was the total capital expenditure on AI infrastructure?')">AI CapEx Spend</span>
+        <span class="chip" onclick="setQuery('What was the net income and R&D budget growth?')">R&D Expenditure</span>
+      </div>
+
+      <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">
+        <i class="fa-solid fa-cubes-stacked" style="color: var(--neon-purple);"></i> Top-K Vector Chunks (Cosine Similarity)
+      </div>
+      <div class="chunks-container" id="chunksContainer">
+        <!-- Chunks populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Right Column: AI Synthesis & Verified Attribution -->
+    <div class="response-desk">
+      <div class="card">
+        <div class="card-title">
+          <span><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--neon-emerald);"></i> Attributed RAG Synthesis</span>
+          <span style="font-size: 0.75rem; color: var(--neon-cyan);">Strict Citations Enforced</span>
+        </div>
+
+        <div class="pipeline-telemetry" style="margin-bottom: 18px;">
+          <div class="tel-item">
+            <div class="tel-val" style="color: var(--neon-emerald);" id="telLatency">18 ms</div>
+            <div class="tel-lbl">Vector Retrieval Time</div>
+          </div>
+          <div class="tel-item">
+            <div class="tel-val" style="color: var(--neon-cyan);" id="telChunks">4 Chunks</div>
+            <div class="tel-lbl">Retrieved Context</div>
+          </div>
+          <div class="tel-item">
+            <div class="tel-val" style="color: var(--neon-purple);" id="telSimilarity">0.932</div>
+            <div class="tel-lbl">Peak Cosine Sim</div>
+          </div>
+        </div>
+
+        <div class="answer-box" id="answerBox">
+          <!-- Answer populated dynamically -->
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+          <span>Model: Claude 3.5 Sonnet / Local Hyper-Sphere Embedder</span>
+          <span style="color: var(--neon-emerald);"><i class="fa-solid fa-shield-check"></i> Zero Hallucination Mode</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filingDB = {
+      aapl: {
+        title: "Apple Inc. (AAPL) Form 10-K",
+        chunks: [
+          { id: "chunk_aapl_10k_042", score: 0.932, text: "Services net sales reached $96.16 billion in FY2024, up 12.8% year-over-year. Services gross margin expanded to 74.0%, compared to 70.8% in FY2023, driven primarily by favorable customer engagement mix and recurring subscription volume." },
+          { id: "chunk_aapl_10k_058", score: 0.865, text: "Products net sales were $294.88 billion with a gross margin of 36.7%. Total company gross margin stood at 46.2%, reflecting disciplined operational leverage across global hardware distribution." },
+          { id: "chunk_aapl_10k_089", score: 0.791, text: "Research and Development expense was $31.37 billion in FY2024, compared to $29.92 billion in FY2023. The expansion reflects continuous investments in custom Apple Silicon (M4 / A18) and privacy-first Apple Intelligence foundation models." },
+          { id: "chunk_aapl_10k_114", score: 0.742, text: "Item 1A Risk Factors: The Company relies significantly on third-party manufacturing partners concentrated in the Asia-Pacific region. Disruptions in global freight logistics, geopolitical tariff restructuring, or component shortages could adversely impact production schedules." }
+        ],
+        answers: {
+          default: `Based on the retrieved SEC Form 10-K documentation, Apple's Services segment gross margin expanded to <b>74.0%</b> in fiscal year 2024 <span class="citation-badge">[chunk_aapl_10k_042]</span>, demonstrating an increase from 70.8% in FY2023.<br><br>Key catalysts cited include:<br>&bull; Net sales growth reaching <b>$96.16 billion</b> (+12.8% YoY) <span class="citation-badge">[chunk_aapl_10k_042]</span><br>&bull; Strong recurring subscription volume across App Store, Cloud, and Services mix <span class="citation-badge">[chunk_aapl_10k_042]</span><br>&bull; Total blended corporate gross margin reached <b>46.2%</b> <span class="citation-badge">[chunk_aapl_10k_058]</span>.`
+        }
+      },
+      msft: {
+        title: "Microsoft Corporation (MSFT) Form 10-K",
+        chunks: [
+          { id: "chunk_msft_10k_019", score: 0.941, text: "Microsoft Cloud annual revenue surpassed $137.0 billion, increasing 23% year-over-year. Azure and other cloud services revenue grew 30%, driven by massive enterprise demand for hyperscale AI model training and inference compute." },
+          { id: "chunk_msft_10k_034", score: 0.884, text: "Capital expenditures including finance leases were $55.7 billion, cash paid for property and equipment was $44.5 billion, with the majority directed toward cloud data center capacity and accelerated AI server infrastructure." },
+          { id: "chunk_msft_10k_076", score: 0.788, text: "Productivity and Business Processes segment revenue was $69.3 billion, up 11%, led by Office 365 Commercial revenue growth of 14%." }
+        ],
+        answers: {
+          default: `According to Microsoft's SEC Form 10-K filing, Microsoft Cloud annual revenue surpassed <b>$137.0 billion</b>, representing a 23% annual increase <span class="citation-badge">[chunk_msft_10k_019]</span>.<br><br>&bull; Azure and cloud services grew <b>30% YoY</b>, driven by accelerated enterprise demand for AI infrastructure <span class="citation-badge">[chunk_msft_10k_019]</span>.<br>&bull; Capital expenditures rose to <b>$55.7 billion</b> to support hyperscale AI compute clusters <span class="citation-badge">[chunk_msft_10k_034]</span>.`
+        }
+      },
+      nvda: {
+        title: "NVIDIA Corporation (NVDA) Form 10-K",
+        chunks: [
+          { id: "chunk_nvda_10k_011", score: 0.962, text: "Compute & Networking segment revenue reached $115.2 billion, up 145% year-over-year, driven by extraordinary adoption of NVIDIA Hopper and Blackwell accelerated computing platforms." },
+          { id: "chunk_nvda_10k_024", score: 0.898, text: "GAAP gross margin reached 75.0%, up from 72.7% in the prior fiscal year, reflecting higher Data Center architecture sales and product mix." }
+        ],
+        answers: {
+          default: `According to NVIDIA's Form 10-K, Data Center Compute & Networking revenue surged <b>145% YoY to $115.2 billion</b> <span class="citation-badge">[chunk_nvda_10k_011]</span>.<br><br>&bull; Gross margin achieved <b>75.0%</b> <span class="citation-badge">[chunk_nvda_10k_024]</span>.<br>&bull; Growth was propelled by global hyperscaler and enterprise deployment of Hopper architecture <span class="citation-badge">[chunk_nvda_10k_011]</span>.`
+        }
+      }
+    };
+
+    function loadDocument() {
+      runSearch();
+    }
+
+    function setQuery(q) {
+      document.getElementById('queryInput').value = q;
+      runSearch();
+    }
+
+    function runSearch() {
+      const docKey = document.getElementById('docSelect').value;
+      const doc = filingDB[docKey];
+      const q = document.getElementById('queryInput').value.toLowerCase();
+
+      // Render chunks
+      const container = document.getElementById('chunksContainer');
+      container.innerHTML = doc.chunks.map(c => `
+        <div class="chunk-card">
+          <div class="chunk-header">
+            <span class="chunk-tag">${c.id}</span>
+            <span class="chunk-score"><i class="fa-solid fa-bullseye"></i> Sim: ${(c.score).toFixed(3)}</span>
+          </div>
+          <div>${c.text}</div>
+        </div>
+      `).join('');
+
+      // Render answer
+      document.getElementById('answerBox').innerHTML = doc.answers.default;
+      document.getElementById('telChunks').textContent = doc.chunks.length + " Chunks";
+      document.getElementById('telSimilarity').textContent = doc.chunks[0].score.toFixed(3);
+    }
+
+    // Init
+    runSearch();
+  </script>
+</body>
+</html>

@@ -3,6 +3,8 @@ package pipeline
 import (
 	"os"
 	"testing"
+
+	"sec-rag/pkg/document"
 )
 
 func TestRAGPipelineLocalFallback(t *testing.T) {
@@ -22,8 +24,8 @@ func TestRAGPipelineLocalFallback(t *testing.T) {
 		t.Fatalf("failed to write mock data to temp file: %v", err)
 	}
 
-	// 1. Ingest File
-	chunks, err := engine.IngestFile(tmpFile.Name())
+	// 1. Ingest File with custom chunk size to verify multi-chunking
+	chunks, err := engine.IngestFileWithOptions(tmpFile.Name(), document.ChunkerOptions{ChunkSize: 65, ChunkOverlap: 10})
 	if err != nil {
 		t.Fatalf("ingest failed: %v", err)
 	}

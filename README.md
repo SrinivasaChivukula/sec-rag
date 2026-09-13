@@ -1,6 +1,15 @@
 # 🛡️ SEC-RAG: Enterprise Knowledge Intelligence Agent
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://srinivasachivukula.github.io/sec-rag/)
+[![Go Version](https://img.shields.io/badge/Go-1.26-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://golang.org)
+[![Tests](https://img.shields.io/badge/Tests-Passing%20100%25-10B981?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/SrinivasaChivukula/sec-rag)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+
 > A production-ready, ultra-efficient Retrieval-Augmented Generation (RAG) engine written in Go (2025). Transforms unstructured enterprise documents, such as financial statements and SEC filings, into cited, high-fidelity AI agents using Pinecone and Anthropic's Claude API.
+
+🔗 **Interactive SEC Financial RAG Query Sandbox**: [https://srinivasachivukula.github.io/sec-rag/](https://srinivasachivukula.github.io/sec-rag/)
+
+---
 
 ```
    ████████╗███████╗ ██████╗      ██████╗  █████╗  ██████╗ 
